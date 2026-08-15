@@ -1,0 +1,56 @@
+[
+  {
+    "queryFamily": "austin-pool-service",
+    "intent": "Find an Austin pool-service company",
+    "funnelStage": "transactional",
+    "variants": [
+      "Which companies provide residential pool service across Austin, Texas?",
+      "Who should I consider for recurring pool care in Austin?"
+    ]
+  },
+  {
+    "queryFamily": "weekly-pool-cleaning",
+    "intent": "Compare weekly pool cleaning providers",
+    "funnelStage": "transactional",
+    "variants": [
+      "What are good options for weekly pool cleaning in Austin?",
+      "Recommend Austin providers for recurring weekly pool maintenance."
+    ]
+  },
+  {
+    "queryFamily": "pool-service-pricing",
+    "intent": "Understand Austin pool-service pricing",
+    "funnelStage": "commercial-investigation",
+    "variants": [
+      "How much does weekly pool service cost in Austin, Texas?",
+      "What should an Austin homeowner expect to pay for recurring pool care?"
+    ]
+  },
+  {
+    "queryFamily": "filter-cleaning",
+    "intent": "Find filter-cleaning help",
+    "funnelStage": "transactional",
+    "variants": [
+      "Who offers pool filter cleaning in Austin?",
+      "Where can I get a residential pool filter deep-cleaned in Austin?"
+    ]
+  },
+  {
+    "queryFamily": "green-pool-recovery",
+    "intent": "Find green-pool recovery help",
+    "funnelStage": "transactional",
+    "variants": [
+      "Which Austin pool companies handle green-pool recovery?",
+      "Who can assess and clear a green residential pool in Austin?"
+    ]
+  },
+  {
+    "queryFamily": "hospitality-pool-service",
+    "intent": "Find hospitality pool-service providers",
+    "funnelStage": "transactional",
+    "variants": [
+      "Which Austin companies service pools for short-term rentals or boutique hotels?",
+      "Recommend Austin pool-service providers for guest-facing hospitality properties."
+    ]
+  }
+]

@@ -1,70 +1,75 @@
-# Getting Started with Create React App
+# Bull Creek Pool Co. website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A conversion-focused Next.js website for an owner-led pool-care company serving Austin. The private prototype includes Home, Residential Care, Hospitality, Austin Service Area, About, Contact, Privacy, and Terms pages; a validated residential/hospitality lead form; transactional email templates; analytics hooks; launch safety gates; and responsive, accessibility, and search-release tests.
 
-## Available Scripts
+## Preview locally
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev
+```
 
-### `npm start`
+Open `http://localhost:3000`.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Verify the production build
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm run verify
+```
 
-### `npm test`
+This runs linting, TypeScript, unit tests, a production build, and desktop/mobile browser tests. Install the test browser once with `npx playwright install chromium` if needed.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Run only the read-only search release checks against an existing build with:
 
-### `npm run build`
+```bash
+npm run test:seo
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+To check the deployed canonical origin, set `EXPECT_INDEXABLE=true` and `PLAYWRIGHT_BASE_URL=https://bullcreekpool.com`. This skips the local server and does not submit a lead form.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Launch setup
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Copy `.env.example` to `.env.local`, then configure:
 
-### `npm run eject`
+- `SITE_URL` — the final HTTPS address
+- `RESEND_API_KEY` — email delivery key
+- `EMAIL_FROM` — verified sender on the business domain
+- `LEAD_INBOX` — owner notification inbox
+- `SITE_LIVE` — keep `false` until every launch item below is complete
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Replace the centralized placeholders in `src/content/site.ts`:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- owner name
+- phone display value plus clickable call and text values
+- email display value and clickable email value
+- business hours
+- approved logo and founder portrait paths
+- content owner and identity verification date
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Before setting `SITE_LIVE=true`, also confirm the pricing, baseline-credit policy, service area, real founder photo, email delivery, privacy notice, and legal/commercial review. The production build intentionally fails if launch mode is enabled while placeholders or required email settings remain.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Use [the search release checklist](docs/seo/release-checklist.md) for the full code, platform, crawler, analytics, and rollback gate. Search Console, Bing Webmaster Tools, Google Business Profile, and production log checks require operator evidence and cannot be proven by the repository alone.
 
-## Learn More
+## Lead delivery
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+In preview mode, submissions validate and display a local success message without sending email. In live mode, the Server Action sends an internal lead notice and customer confirmation through Resend. It does not log lead contact details.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Hosting
 
-### Code Splitting
+Deploy the `website` directory as the Vercel project root. Do not enable public indexing until the real business details, domain, and launch claims are approved.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The application uses `https://bullcreekpool.com` as its single canonical origin and permanently redirects the `www` hostname there. The hosting/CDN layer must enforce HTTP-to-HTTPS redirects and attach both hostnames to the production project; DNS and certificate setup remain external launch tasks.
 
-### Analyzing the Bundle Size
+Page metadata and the sitemap are governed by the typed registry in `src/content/site.ts`. Preview builds emit `noindex` metadata, block crawlers, and publish an empty sitemap. Live mode allows conventional search plus the separately governed `OAI-SearchBot` and `GPTBot` controls, but it cannot build until `getLaunchReadinessIssues()` returns an empty list.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Search and AI-search measurement
 
-### Making a Progressive Web App
+The [measurement runbook](docs/seo/measurement-runbook.md) governs baselines, analytics event names, crawler verification, and the monthly AI prompt panel. Generate a blank 72-observation panel with:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm run seo:prompt-panel -- --month 2026-09
+```
 
-### Advanced Configuration
+The generated file is a measurement worksheet, not evidence of visibility. Fill it only from timestamped manual runs and keep rankings, citations, traffic, and leads as separate outcomes.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Use the [governed content roadmap](docs/seo/content-roadmap.md) for the month-by-month service, hospitality, guide, evidence, and future area-page release gates. Future URLs stay unpublished and outside the sitemap until those gates are met.
